@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוויז – הכנה למבחן בכדור הארץ הדינמי</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#182230;--muted:#667085;--accent:#315bd6;--line:#dce2ea;--good:#eaf7ef;--goodink:#176337;--bad:#fff0f0;--badink:#a32323;--partial:#fff8e6;--partialink:#8a5a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Hebrew",sans-serif;line-height:1.65}
+main{max-width:860px;margin:28px auto;padding:0 16px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(25px,4vw,34px);margin:0}.sub{color:var(--muted);margin:5px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 5px 18px #18223008}
+.pill{background:#edf1ff;color:#294bb2;padding:5px 11px;border-radius:30px;font-size:13px;white-space:nowrap}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:15px}
+button,select{font:inherit}button{border:0;border-radius:11px;padding:11px 18px;background:var(--accent);color:white;font-weight:700;cursor:pointer}button.secondary{background:#e9edf4;color:#263244}button:disabled{opacity:.5;cursor:not-allowed}
+select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+.progress{height:8px;background:#e8ecf2;border-radius:20px;overflow:hidden;margin:16px 0}.bar{height:100%;background:var(--accent);width:0;transition:width .2s}
+.question{font-size:21px;font-weight:700;margin:16px 0}.category{display:block;background:#f0f4ff;border-right:4px solid #315bd6;border-radius:8px;padding:8px 11px;margin:10px 0 12px;font-size:15px;font-weight:600;color:#29418a}.image-link{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:#2454c6;text-decoration:none}.image-link:hover{text-decoration:underline}.hint{font-size:14px;color:var(--muted);font-weight:400;margin-top:6px}
+ul.clues{margin:10px 0 0;padding-right:25px;font-size:17px;font-weight:400}ul.clues li{padding:2px 0}
+.opts{display:grid;gap:9px;margin-top:12px}.opt{border:1px solid var(--line);border-radius:12px;padding:11px 13px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;background:#fff}.opt:hover{border-color:#9bb0ef}.opt input{margin-top:7px;accent-color:var(--accent)}
+textarea{width:100%;min-height:125px;border:1px solid var(--line);border-radius:12px;padding:13px;font:16px Arial;resize:vertical}
+.feedback{padding:14px 16px;border-radius:12px;margin-top:16px}.good{background:var(--good);color:var(--goodink)}.bad{background:var(--bad);color:var(--badink)}.partial{background:var(--partial);color:var(--partialink)}
+.trait-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.trait-item{padding:7px 11px;border-radius:8px;font-size:15px;display:flex;align-items:flex-start;gap:8px}
+.trait-hit{background:#dff5e6;color:#12522d}
+.trait-miss{background:#fce8e8;color:#8f1d1d}
+.hidden{display:none!important}.small{font-size:13px;color:var(--muted)}.score{font-size:48px;font-weight:800;color:var(--accent)}.result{text-align:center}
+.reviewitem{text-align:right;border-top:1px solid var(--line);padding:10px 0}.reviewitem ul{margin:4px 0;padding-right:22px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:25px 0}
+@media(max-width:560px){.card{padding:17px}.question{font-size:19px}.controls>*{max-width:100%}}
+</style></head>
+<body><main>
+<div class="head"><div><h1>🌍 כדור הארץ הדינמי</h1><div class="sub">תרגול אקראי כהכנה למבחן בכדור הארץ הדינמי</div></div><span class="pill">59 פריטים במאגר</span></div>
+<section id="setup" class="card">
+<h2 style="margin-top:0">בחירת סבב תרגול</h2>
+<p>כלי תרגול אינטראקטיבי כהכנה למבחן בקורס <b>כדור הארץ הדינמי</b>, המבוסס על מאגר הסלעים והמינרלים מהקורס. תוכלו לתרגל זיהוי פריטים לפי מאפיינים נראים לעין, שאלות אמריקאיות, שאלות רב־ברירה וכן <b>שאלות תיאור פתוחות לפי שם</b> (סיווג, מבנה, הרכב מינרלי, תכונות מזהות ואופן היווצרות).</p>
+<div class="controls">
+<label>מספר שאלות <select id="count"><option>10</option><option selected>20</option><option>30</option><option>40</option><option>50</option></select></label>
+<label>סוג שאלות <select id="mix">
+  <option value="all">הכול מעורב</option>
+  <option value="describe">שאלות פתוחות – תיאור מלא לפי שם (ניקוד חלקי)</option>
+  <option value="open">שאלות פתוחות – זיהוי/היווצרות</option>
+  <option value="mc">אמריקאיות</option>
+  <option value="multi">רב־ברירה</option>
+</select></label>
+<button id="start">התחלת קוויז</button></div>
+<p class="small">בשאלות תיאור פתוחות תקבלו נקודה על כל מאפיין נכון שתציינו (כולל ניקוד נפרד על כל מינרל בהרכב). מאפיין חסר לא יוריד נקודות, ובסוף הבדיקה יוצג פירוט מלא של המאפיינים שזוהו ואלו שחסרו. הקוויז פועל מקומית ללא שמירת התקדמות.</p>
+</section>
+<section id="quiz" class="card hidden">
+<div class="head"><span id="counter" class="pill"></span><span id="type" class="pill"></span></div>
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div id="prompt" class="question"></div><div id="answer"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="controls"><button id="check">בדיקת תשובה</button><button id="next" class="secondary hidden">לשאלה הבאה ←</button></div>
+</section>
+<section id="result" class="card result hidden">
+<h2>סיימתם! 🎉</h2><div id="score" class="score"></div><div id="summary"></div><div id="review"></div>
+<button id="again">סבב חדש</button>
+</section>
+<footer>הקוויז פועל מקומית בדפדפן. התשובות אינן נשמרות או נשלחות לשום מקום.<br><strong>לשאלות, הערות או הארות ניתן לפנות לרומי.</strong></footer>
+</main>
+<script>
+const DB=[{"קבוצה": "מינרלים", "תת קבוצה": "קרבונטים", "שם": "קלציט", "שם באנגלית": "Calcite", "הרכב כימי": "CaCO₃", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "תוסס בחומצה\nנחרץ בקלות\nפצילות לווחית", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "קרבונטים", "שם": "ארגוניט", "שם באנגלית": "Aragonite", "הרכב כימי": "CaCO3", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "תוסס בחומצה\nפצילות פחות ברורה", "אופן היווצרות": "", "תמונה": "", "הערות": "פולימורף של קלציט"}, {"קבוצה": "מינרלים", "תת קבוצה": "יסודות טהורים", "שם": "גופרית", "שם באנגלית": "Sulfur", "הרכב כימי": "S", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "ריח חריף\nצבע צהוב", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "יסודות טהורים", "שם": "גרפיט", "שם באנגלית": "Graphite", "הרכב כימי": "C", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "שרטוט בולט\nנחרץ בציפורן\nצבע שחור-אפור\nברק מתכתי-שומני", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סולפטים", "שם": "גבס", "שם באנגלית": "Gypsum", "הרכב כימי": "CaSO4·2H2O", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "לבן-אפור\nנחרץ בציפורן", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סולפטים", "שם": "אנהידרט", "שם באנגלית": "Anhydrite", "הרכב כימי": "CaSO4", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "גבישים לבנים-שקופים\nפצילות לווחית", "אופן היווצרות": "", "תמונה": "", "הערות": "גבס ללא אטומי המים"}, {"קבוצה": "מינרלים", "תת קבוצה": "קרבונטים", "שם": "דולומיט", "שם באנגלית": "Dolomite", "הרכב כימי": "2(CaMg)CO3", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "תוסס ברסק\nגביש הקסגונלי", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סולפידים", "שם": "גלנה", "שם באנגלית": "Galena", "הרכב כימי": "PbS", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "ברק מתכתי\nאטום\nמבנה קובייתי\nצפופה", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סולפידים", "שם": "פיריט", "שם באנגלית": "Pyrite", "הרכב כימי": "FeS2", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "ברק מתכתי\nמבנה קובייתי", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סולפידים", "שם": "כלכופיריט", "שם באנגלית": "Chalcopyrite", "הרכב כימי": "CuFeS2", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "צבעי נחושת- כתום וירוק\nשרטוט אפור ירקרק", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "תחמוצות", "שם": "המטיט", "שם באנגלית": "Hematite", "הרכב כימי": "Fe2O3", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "ברק מתכתי\nאטום\nשרטוט חום-אדום", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "הלידים", "שם": "פלואוריט", "שם באנגלית": "Fluorite", "הרכב כימי": "CaF2", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "צבע כחול-ירוק\nשקוף-עכור", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "תחמוצות", "שם": "קורנדום", "שם באנגלית": "Corundum", "הרכב כימי": "Al2O3", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "חורץ זכוכית\nמבנה הקסגונלי", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "תחמוצות", "שם": "מגנטיט", "שם באנגלית": "Magnetite", "הרכב כימי": "Fe₃O₄", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "מתמגנט", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "הלידים", "שם": "הליט", "שם באנגלית": "Halite", "הרכב כימי": "NaCl", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "מבנה קובייתי\nשקוף-עכור וחסר צבע\nטעם מלוח", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "הלידים", "שם": "סילוויט", "שם באנגלית": "Sylvite", "הרכב כימי": "KCl", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "", "תכונות מזהות": "צבע ורוד-כתום\nשקוף-עכור\nמבנה קובייתי\nטעם מלוח-חמוץ", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "אוליבין", "שם באנגלית": "Olivine", "הרכב כימי": "(Fe,Mg)2SiO4", "מבנה": "נזוסיליקטים", "פלסי/מאפי": "אולטרא מאפי", "הרכב מינרלי": "", "תכונות מזהות": "צבע ירוק\nברק זכוכיתי", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "גרנט", "שם באנגלית": "Garnet", "הרכב כימי": "A3B2(SiO4)3", "מבנה": "נזוסיליקטים", "פלסי/מאפי": "מאפי", "הרכב מינרלי": "", "תכונות מזהות": "מבנה קובייתי\nברק זכוכיתי", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "קיאניט", "שם באנגלית": "Kyanite", "הרכב כימי": "Al2SiO5", "מבנה": "נזוסיליקטים", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "", "תכונות מזהות": "צבע כחול\nגבישים עמודיים\nברק זכוכיתי\nשקוף", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "פירוקסן", "שם באנגלית": "Pyroxene", "הרכב כימי": "XY(Si,Al)2O6", "מבנה": "אינוסיליקטים (בודד)", "פלסי/מאפי": "מאפי", "הרכב מינרלי": "", "תכונות מזהות": "פצילות 90°\nצבע שחור-אפור כהה", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "אמפיבול", "שם באנגלית": "Amphibole", "הרכב כימי": "(Ca,Na)2(Mg,Fe,Al)5(OH)2(Si,Al)8O22", "מבנה": "אינוסיליקטים (כפול)", "פלסי/מאפי": "בינוני", "הרכב מינרלי": "", "תכונות מזהות": "פצילות 60°-120°\nצבע שחור-אפור כהה", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "מוסקוביט", "שם באנגלית": "Muscovite", "הרכב כימי": "KAl2(AlSi3O10)(F,OH)2", "מבנה": "פילוסיליקטים", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "", "תכונות מזהות": "פצילות לווחית \nשקוף-עכור\nצבע בהיר", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "ביוטיט", "שם באנגלית": "Biotite", "הרכב כימי": "K(Mg,Fe)3(AlSi3O10)(OH,F)2", "מבנה": "פילוסיליקטים", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "", "תכונות מזהות": "פצילות לווחית \nשקוף-עכור\nצבע כהה", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "טלק", "שם באנגלית": "Talc", "הרכב כימי": "Mg3Si4O10(OH)2", "מבנה": "פילוסיליקטים", "פלסי/מאפי": "אולטרא מאפי", "הרכב מינרלי": "", "תכונות מזהות": "רך מאוד\nברק שומני\nלבן-אפור\nאטום", "אופן היווצרות": "", "תמונה": "", "הערות": "הכי רך בסולם מוס (1)"}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "חרסית", "שם באנגלית": "Clay", "הרכב כימי": "", "מבנה": "פילוסיליקטים", "פלסי/מאפי": "בינוני", "הרכב מינרלי": "", "תכונות מזהות": "עיסתי במים\nנחרץ בציפורן\nגרגרים קטנטנים", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "אשלגן פלדספר", "שם באנגלית": "K-Feldspar", "הרכב כימי": "KAlSi₃O₈", "מבנה": "טקטוסיליקטים", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "", "תכונות מזהות": "צבע ורוד-כתום\nפצילות של  90°", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "אלביט", "שם באנגלית": "Albite", "הרכב כימי": "NaAlSi₃O₈", "מבנה": "טקטוסיליקטים", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "", "תכונות מזהות": "צבע אפור בהיר\nברק זכוכיתי", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מינרלים", "תת קבוצה": "סיליקטים", "שם": "קוורץ", "שם באנגלית": "Quartz", "הרכב כימי": "SiO₂", "מבנה": "טקטוסיליקטים", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "", "תכונות מזהות": "חורץ זכוכית\nשקוף-עכור\nמבנה גבישי", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "פלוטוני", "שם": "פרידוטיט", "שם באנגלית": "Peridotite", "הרכב כימי": "", "מבנה": "גס-גביש", "פלסי/מאפי": "אולטרא מאפי", "הרכב מינרלי": "אוליבין\nפירוקסן", "תכונות מזהות": "צבע ירוק-אפור\nצפוף וכבד", "אופן היווצרות": "נוצר בהתכה חלקית של סלעי מעטפת", "תמונה": "", "הערות": "יחסית נדיר על קרום כדוה״א"}, {"קבוצה": "מגמתיים", "תת קבוצה": "וולקני", "שם": "בזלת", "שם באנגלית": "Basalt", "הרכב כימי": "", "מבנה": "דק-גביש", "פלסי/מאפי": "מאפי", "הרכב מינרלי": "פירוקסן\nפלגיוקלז\nמגנטיט", "תכונות מזהות": "צבע כהה\nחללי אוויר\nמרקם גרגירי", "אופן היווצרות": "נוצר בקירור מהיר על פני הקרום", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "פלוטוני", "שם": "גברו", "שם באנגלית": "Gabbro", "הרכב כימי": "", "מבנה": "גס-גביש", "פלסי/מאפי": "מאפי", "הרכב מינרלי": "פירוקסן\nאוליבין\nפלגיוקלז\nמגנטיט", "תכונות מזהות": "צבע כהה\nמגנטי ברסק", "אופן היווצרות": "נוצר בקירור איטי בעומק", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "וולקני", "שם": "אנדזיט", "שם באנגלית": "Andesite", "הרכב כימי": "", "מבנה": "דק-גביש", "פלסי/מאפי": "בינוני", "הרכב מינרלי": "פירוקסן\nביוטיט\nקוורץ", "תכונות מזהות": "צבע כהה\nגרגרים דקים", "אופן היווצרות": "נוצר בקירור מהיר על פני הקרום באזורי הפחתה", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "פלוטוני", "שם": "דיוריט", "שם באנגלית": "Diorite", "הרכב כימי": "", "מבנה": "גס-גביש", "פלסי/מאפי": "בינוני", "הרכב מינרלי": "פירוקסן\nביוטיט\nקוורץ", "תכונות מזהות": "צבע שחור-לבן", "אופן היווצרות": "נוצר בקירור איטי בעומק באזורי הפחתה", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "וולקני", "שם": "ריוליט", "שם באנגלית": "Rhyolite", "הרכב כימי": "", "מבנה": "דק-גביש", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "קוורץ\nפלגיוקלז", "תכונות מזהות": "אפרפר\nגבישים קטנטנים\nנקבוביות", "אופן היווצרות": "נוצר בקירור מהיר על פני הקרום", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "פלוטוני", "שם": "גרניט", "שם באנגלית": "Granite", "הרכב כימי": "", "מבנה": "גס-גביש", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "קוורץ\nאורתוקלז\nמיקות", "תכונות מזהות": "״מנומר״ בורוד, לבן ושחור\nקשה יחסית", "אופן היווצרות": "נוצר בקירור איטי בעומק", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "וולקני", "שם": "סקוריה", "שם באנגלית": "Scoria", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "פלגיוקלז\nפירוקסן\nאמפיבול", "תכונות מזהות": "צבע אפור שחור\nנקבוביות גדולות", "אופן היווצרות": "פירוקלסטי- נוצר בהתקררות של לבה באוויר", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "וולקני", "שם": "פומיס", "שם באנגלית": "Pumice", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "פלגיוקלז\nפירוקסן\nביוטיט", "תכונות מזהות": "נקבוביות\nקל יחסית\nפריך\nצף במים", "אופן היווצרות": "פירוקלסטי- נוצר בהתקררות של לבה באוויר", "תמונה": "", "הערות": ""}, {"קבוצה": "מגמתיים", "תת קבוצה": "וולקני", "שם": "זכוכית געשית", "שם באנגלית": "Obsidian", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "פלסי", "הרכב מינרלי": "סיליקה\nתחמוצות ברזל", "תכונות מזהות": "ברק זכוכיתי\nשקוף\nצבע כהה", "אופן היווצרות": "פירוקלסטי- נוצר בהתקררות של לבה באוויר\nבקצב מהיר מאוד", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "קלאסטיים", "שם": "בראקציה", "שם באנגלית": "Breccia", "הרכב כימי": "", "מבנה": "גודל גרגיר חלוקי", "פלסי/מאפי": "", "הרכב מינרלי": "קרבונטים\nסיליקות\nתחמוצות ברזל", "תכונות מזהות": "גרגור מזוות", "אופן היווצרות": "נוצר כשהמשקע עובר בלייה מכנית במרחק ובזמן קצרים באנרגיה גבוהה יחסית (כמו מדרונות)", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "קלאסטיים", "שם": "קונגולומרט", "שם באנגלית": "Conglomerate", "הרכב כימי": "", "מבנה": "גודל גרגיר חלוקי,\nלעיתים גדול יותר", "פלסי/מאפי": "", "הרכב מינרלי": "קוורץ\nסיליקות\nתחמוצות ברזל", "תכונות מזהות": "גרגור מעוגל", "אופן היווצרות": "נוצר בסביבות בעלות אנרגיה גבוהה יחסית,\nכמו נהרות או נחלים", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "קלאסטיים", "שם": "פצלים", "שם באנגלית": "Shale", "הרכב כימי": "", "מבנה": "גודל גרגיר חרסית", "פלסי/מאפי": "", "הרכב מינרלי": "מינרלי חרסית\nקוורץ", "תכונות מזהות": "שיכוב\nלא ניתן לזהות את הגרגר בעין\nעיסתי במים", "אופן היווצרות": "אזורים בעלי אנרגיית השקעה נמוכה, כמו לגונות", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "ביוקלאסטיים", "שם": "חוואר", "שם באנגלית": "Marl", "הרכב כימי": "", "מבנה": "גודל גרגיר חרסית", "פלסי/מאפי": "", "הרכב מינרלי": "קרבונטים\nמינרלי חרסית", "תכונות מזהות": "צהבהב\nסופח מים\nלא ניתן לזהות את הגרגר בעין\nתוסס בחומצה", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "ביוקלאסטיים", "שם": "סלע חוף", "שם באנגלית": "Beachrock", "הרכב כימי": "", "מבנה": "גודל גרגיר חול", "פלסי/מאפי": "", "הרכב מינרלי": "קרבונטים\nמגנזיום", "תכונות מזהות": "תוסס בחומצה\nשאריות מאובנים", "אופן היווצרות": "נוצר באזורי גאות ושפל", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "ביוגניים-כימיים", "שם": "סלע גיר", "שם באנגלית": "Limestone", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "קרבונטים", "תכונות מזהות": "תוסס בחומצה\nקשה יחסית", "אופן היווצרות": "נוצר בלגונות או באזורים אחרים בעלי אנרגיה נמוכה\nמשאריות של משקעים ביולוגיים על בסיס סידן", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "ביוגניים-כימיים", "שם": "קירטון", "שם באנגלית": "Chalk", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "קרבונטים", "תכונות מזהות": "תוסס בחומצה\nפריך\nלרוב בהיר", "אופן היווצרות": "נוצר בסביבות של ים פתוח עם אנרגית השקעה\nגבוהה ולכן לא עובר רה-קרסטליזיציה", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "ביוגניים-כימיים", "שם": "צור", "שם באנגלית": "Chert", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "קוורץ", "תכונות מזהות": "חלק\nקשה מאוד\nשבירה קונכיאדלית", "אופן היווצרות": "משקעי סיליקטים באזורים רדודים עם אנרגיה נמוכה", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "ביוגניים-כימיים", "שם": "פורצלניט", "שם באנגלית": "Porcelanite", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "סיליקה אמורפית \n(לא הפכה לקוורץ)", "תכונות מזהות": "צבע לבן\nפריך\nסופח מים", "אופן היווצרות": "", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "ביוגניים-כימיים", "שם": "פוספוריט", "שם באנגלית": "Phosphorite", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "אפטיט\nמינרלי זרחן אחרים", "תכונות מזהות": "ריח חריף\nמרקם גרגרי\nעשוי להכיל שאריות מאובנים", "אופן היווצרות": "נוצר בעלייה של מי תהום קרים שמביאים איתם\nשאריות של שלדים על בסיס זרחן (כמו שיני כרישים)", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "כימיים-אוואפוריטים", "שם": "סלע מלח", "שם באנגלית": "Saltrock (Halite)", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "הליט (NaCl)", "תכונות מזהות": "טעם מלוח\nמבנה קובייתי\nשקוף-עכור", "אופן היווצרות": "נוצר מהתאדות של מים מלוחים לאורך זמן", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "כימיים-אוואפוריטים", "שם": "גבס", "שם באנגלית": "Gypsum", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "(CaSO4·2H2O) גבס", "תכונות מזהות": "שקוף-עכור\nצבע לבן\nפצילות לווחית", "אופן היווצרות": "נוצר מהתאדות של מים עשירים בסידן", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "כימיים-אוואפוריטים", "שם": "דולומיט", "שם באנגלית": "Dolomite", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "דולומיט", "תכונות מזהות": "תוסס ברסק\nגביש הקסגונלי", "אופן היווצרות": "נוצר כהתאדות בלגונות עם ריכוז גבוהה של מגנזיום", "תמונה": "", "הערות": ""}, {"קבוצה": "סדימנטריים", "תת קבוצה": "כימיים-אוואפוריטים", "שם": "גיר מעיינות", "שם באנגלית": "Travertine", "הרכב כימי": "", "מבנה": "", "פלסי/מאפי": "", "הרכב מינרלי": "קרבונטים", "תכונות מזהות": "תוסס בחומצה\nמבנה נקבובי", "אופן היווצרות": "נוצר כהתאדות במעיינות חמים עשירים בקרבונט", "תמונה": "", "הערות": ""}, {"קבוצה": "מטאמורפים", "תת קבוצה": "", "שם": "שיש", "שם באנגלית": "Marble", "הרכב כימי": "", "מבנה": "גרנובלסטי", "פלסי/מאפי": "", "הרכב מינרלי": "קלציט\nדולומיט", "תכונות מזהות": "תוסס בחומצה\nקשה יחסית\nברק זכוכיתי-פניני\n״שכבות״ של צבעים שונים", "אופן היווצרות": "התמרת מגע או התמרה אזורית, דרגת התמרה נמוכה", "תמונה": "", "הערות": "פרוטוליט: גיר"}, {"קבוצה": "מטאמורפים", "תת קבוצה": "", "שם": "קוורציט", "שם באנגלית": "Quartzite", "הרכב כימי": "", "מבנה": "גרנובלסטי", "פלסי/מאפי": "", "הרכב מינרלי": "קוורץ", "תכונות מזהות": "מרקם גרגירי\nחורץ זכוכית", "אופן היווצרות": "התמרת מגע או התמרה אזורית,\nדרגת התמרה נמוכה-בינונית", "תמונה": "", "הערות": "פרוטוליט: אבן חול"}, {"קבוצה": "מטאמורפים", "תת קבוצה": "", "שם": "סלייט", "שם באנגלית": "Slate", "הרכב כימי": "", "מבנה": "פוליאציה", "פלסי/מאפי": "", "הרכב מינרלי": "מינרלי חרסית\nקוורץ\nכלוריט", "תכונות מזהות": "בנוי בשכבות\nצבע כהה", "אופן היווצרות": "דרגת התמרה נמוכה", "תמונה": "", "הערות": "פרוטוליט: פצלים"}, {"קבוצה": "מטאמורפים", "תת קבוצה": "", "שם": "פיליט", "שם באנגלית": "Phyllite", "הרכב כימי": "", "מבנה": "פוליאציה", "פלסי/מאפי": "", "הרכב מינרלי": "קוורץ\nכלורית\nמיקות", "תכונות מזהות": "בנוי בשכבות\nברק פנינתי-מנצנץ", "אופן היווצרות": "דרגת התמרה נמוכה-בינונית", "תמונה": "", "הערות": "פרוטוליט: פצלים"}, {"קבוצה": "מטאמורפים", "תת קבוצה": "", "שם": "בלו שיסט", "שם באנגלית": "Blueschist", "הרכב כימי": "", "מבנה": "שיסט", "פלסי/מאפי": "", "הרכב מינרלי": "גרנט\nכלוריט\nמיקות", "תכונות מזהות": "צבע כחול", "אופן היווצרות": "התמרה אזורית בלחץ גבוה וטמפ׳ נמוכה", "תמונה": "", "הערות": ""}, {"קבוצה": "מטאמורפים", "תת קבוצה": "", "שם": "גרין שיסט", "שם באנגלית": "Greenschist", "הרכב כימי": "", "מבנה": "שיסט", "פלסי/מאפי": "", "הרכב מינרלי": "כלוריט\nמיקות", "תכונות מזהות": "צבע ירוק", "אופן היווצרות": "התמרה אזורית בלחץ וטמפ׳ בינוניים", "תמונה": "", "הערות": ""}, {"קבוצה": "מטאמורפים", "תת קבוצה": "", "שם": "גנאייס", "שם באנגלית": "Gneiss", "הרכב כימי": "", "מבנה": "גנאייס", "פלסי/מאפי": "", "הרכב מינרלי": "פלדספר\nקוורץ\nאמפיבול\nמיקות", "תכונות מזהות": "שכבות צבעוניות\nליניאציה\nגבישים גדולים", "אופן היווצרות": "דרגת התמרה גבוהה", "תמונה": "", "הערות": "פרוטוליט: גרניט"}];
+const clean=s=>(s||'').toString().trim();
+const lines=s=>clean(s).split(/\n|;/).map(x=>x.trim()).filter(Boolean);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nonempty=(d,k)=>clean(d[k])!==''&&clean(d[k])!=='----'&&clean(d[k])!=='N/A';
+
+// --- מילון מילים נרדפות וביטויים גאולוגיים לבדיקת תשובות פתוחות ---
+const SYNONYMS = [
+  ['מינרלים', 'מינרל'],
+  ['מגמתיים', 'מגמתי', 'סלע יסוד', 'סלעי יסוד', 'מגמטי', 'מגמטיים'],
+  ['סדימנטריים', 'סדימנטרי', 'משקע', 'סלע משקע', 'סלעי משקע'],
+  ['מטאמורפים', 'מטמורפי', 'מטאמורפי', 'מטמורפיים', 'מותמר', 'סלע מותמר', 'סלעים מותמרים'],
+  ['פלוטוני', 'פלוטונית', 'פלוטונים', 'תהום', 'סלע תהום', 'תת קרקעי'],
+  ['וולקני', 'וולקנית', 'וולקנים', 'געשי', 'סלע געשי', 'על פני השטח'],
+  ['קלאסטיים', 'קלאסטי', 'קלאסטית'],
+  ['ביוקלאסטיים', 'ביוקלאסטי', 'ביוקלאסטית'],
+  ['ביוגניים-כימיים', 'ביוגני', 'כימי', 'ביוכימי'],
+  ['כימיים-אוואפוריטים', 'אוואפוריט', 'אוואפוריטים', 'התאדות'],
+  ['דק-גביש', 'דק גביש', 'גבישים דקים', 'גבישים קטנים', 'גבישים קטנטנים', 'לא רואים גבישים', 'אפניטי'],
+  ['גס-גביש', 'גס גביש', 'גבישים גסים', 'גבישים גדולים', 'פנריטי'],
+  ['פלסי', 'פלסית', 'חומצי'],
+  ['מאפי', 'מאפית', 'בסיסי'],
+  ['אולטרא מאפי', 'אולטרה מאפי', 'אולטראמאפי', 'אולטרהמאפי'],
+  ['בינוני', 'בינונית', 'אינטרמדיאט'],
+  ['קירור מהיר', 'התקררות מהירה', 'מתקרר מהר', 'קירור מהיר על פני הקרום', 'על פני הקרום', 'על פני השטח'],
+  ['קירור איטי', 'התקררות איטית', 'מתקרר לאט', 'קירור איטי בעומק', 'בעומק', 'בעומק הקרום'],
+  ['פירוקלסטי', 'התקררות של לבה באוויר', 'לבה באוויר', 'התקררות באוויר'],
+  ['חללי אוויר', 'נקבוביות', 'נקבובי', 'בועיות', 'חורים'],
+  ['צבע כהה', 'כהה', 'שחור', 'אפור כהה'],
+  ['צבע בהיר', 'בהיר', 'לבן', 'אפרפר', 'אפור בהיר'],
+  ['תוסס בחומצה', 'תוסס', 'תסיסה בחומצה', 'מגיב לחומצה', 'תסיסה'],
+  ['תוסס ברסק', 'תסיסה ברסק', 'תוסס רק ברסק'],
+  ['פצילות לווחית', 'לווחית', 'מתקלף', 'דפים'],
+  ['חורץ זכוכית', 'קשה מזכוכית', 'קשיות גבוהה'],
+  ['נחרץ בציפורן', 'רך מאוד', 'נחרץ בקלות'],
+  ['גרנובלסטי', 'גרנובלסטית'],
+  ['פוליאציה', 'עליות', 'שכבות'],
+  ['אשלגן פלדספר', 'אורתוקלז', 'פלדספר אשלגני', 'פצלת השדה'],
+  ['מיקות', 'מיקה', 'נציץ', 'נציצים', 'ביוטיט', 'מוסקוביט'],
+  ['כלוריט', 'כלורית'],
+  ['סיליקה', 'סיליקות', 'sio2'],
+  ['קרבונטים', 'קרבונט', 'קלציט', 'פחמתי'],
+  ['התמרת מגע', 'התמרה אזורית', 'התמרה'],
+  ['דרגת התמרה נמוכה', 'התמרה נמוכה'],
+  ['דרגת התמרה גבוהה', 'התמרה גבוהה'],
+  ['דרגת התמרה בינונית', 'התמרה בינונית']
+];
+
+const STOPWORDS = new Set(['של','על','עם','או','גם','רק','לא','כן','את','אל','מן','כמו','לפי','בעלי','בעל','שלו','שלה','נוצר','נוצרת','צבע','מבנה','מרקם','דרגת','התמרה','גודל','גרגיר','גרגרים','שאריות','יחסית','מאוד','לרוב','לעיתים','באזורי','באזורים','אחרים']);
+
+function normText(s){
+  return clean(s).toLowerCase()
+    .replace(/[\(\)\[\]\{\}"'״׳.,:;!?־\-–—\/\\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function expandVariants(phrase){
+  let base = normText(phrase);
+  let variants = new Set([base]);
+  // הסרת מילות קישור נפוצות בתחילת ביטוי
+  variants.add(base.replace(/^(צבע|מבנה|מרקם|גודל גרגיר|נוצר ב|נוצר|התמרת)\s+/, '').trim());
+  for(const group of SYNONYMS){
+    const normGroup = group.map(normText);
+    for(const term of normGroup){
+      if(base === term || base.includes(term)){
+        normGroup.forEach(g => variants.add(g));
+      }
+    }
+  }
+  return [...variants].filter(v => v.length >= 2);
+}
+
+function matchTrait(userNorm, userTokens, trait){
+  const variants = expandVariants(trait.raw);
+  // 1. התאמת ביטוי מלא או מילה נרדפת
+  for(const v of variants){
+    if(v.length >= 3 && userNorm.includes(v)) return true;
+  }
+  // 2. התאמה מבוססת מילות מפתח משמעותיות מתוך המאפיין
+  const rawTokens = normText(trait.raw).split(' ').filter(w => w.length >= 3 && !STOPWORDS.has(w));
+  if(rawTokens.length === 0) return false;
+  let matched = 0;
+  for(const tok of rawTokens){
+    const stem = tok.replace(/^(ה|ו|ב|ל|כ|מ|ש)/, '');
+    const found = userTokens.some(ut => {
+      const uStem = ut.replace(/^(ה|ו|ב|ל|כ|מ|ש)/, '');
+      return ut === tok || (stem.length >= 3 && uStem.startsWith(stem)) || (uStem.length >= 3 && stem.startsWith(uStem));
+    });
+    if(found) matched++;
+  }
+  const threshold = rawTokens.length === 1 ? 1 : Math.ceil(rawTokens.length * 0.6);
+  return matched >= threshold;
+}
+
+function buildChecklist(d){
+  let list = [];
+  // סיווג: קבוצה + תת קבוצה + פלסי/מאפי
+  if(nonempty(d, 'קבוצה')){
+    list.push({ category: 'סיווג', label: `קבוצה: ${d['קבוצה']}`, raw: d['קבוצה'] });
+  }
+  if(nonempty(d, 'תת קבוצה')){
+    list.push({ category: 'סיווג', label: `תת־קבוצה: ${d['תת קבוצה']}`, raw: d['תת קבוצה'] });
+  }
+  if(nonempty(d, 'פלסי/מאפי')){
+    list.push({ category: 'סיווג', label: `סיווג: ${d['פלסי/מאפי']}`, raw: d['פלסי/מאפי'] });
+  }
+  // מבנה
+  if(nonempty(d, 'מבנה')){
+    list.push({ category: 'מבנה', label: `מבנה/מרקם: ${d['מבנה']}`, raw: d['מבנה'] });
+  }
+  // הרכב מינרלי (כל מינרל שווה נקודה נפרדת!)
+  if(nonempty(d, 'הרכב מינרלי')){
+    lines(d['הרכב מינרלי']).forEach(m => {
+      const cleanMin = m.replace(/\([^)]*\)/g, '').trim() || m;
+      list.push({ category: 'הרכב מינרלי', label: `מינרל בהרכב: ${m}`, raw: cleanMin });
+    });
+  }
+  // תכונות מזהות (כל תכונה שווה נקודה נפרדת!)
+  if(nonempty(d, 'תכונות מזהות')){
+    lines(d['תכונות מזהות']).forEach(t => {
+      list.push({ category: 'תכונות מזהות', label: `תכונה: ${t}`, raw: t });
+    });
+  }
+  // אופן היווצרות
+  if(nonempty(d, 'אופן היווצרות')){
+    list.push({ category: 'אופן היווצרות', label: `אופן היווצרות: ${d['אופן היווצרות']}`, raw: d['אופן היווצרות'] });
+  }
+  // הערות (כגון פרוטוליט בסלעים מטמורפיים)
+  if(nonempty(d, 'הערות')){
+    list.push({ category: 'פרט נוסף', label: `הערה/פרוטוליט: ${d['הערות']}`, raw: d['הערות'] });
+  }
+  return list;
+}
+
+function splitTraits(d){
+  const visual=[...lines(d['תכונות מזהות'])];
+  const structure=(d['מבנה']||'').trim();
+  if(structure && structure!=='----' && !visual.includes(structure)) visual.push('מבנה/מרקם: '+structure);
+  return {visual,concept:[]};
+}
+function listHtml(items){return '<ul class="clues">'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'}
+function categoryHint(d){
+  let parts=[];
+  if(d['קבוצה'])parts.push('קטגוריה: '+d['קבוצה']);
+  if(d['תת קבוצה'])parts.push('תת־קטגוריה: '+d['תת קבוצה']);
+  if(d['פלסי/מאפי'] && d['פלסי/מאפי']!=='----')parts.push('סיווג: '+d['פלסי/מאפי']);
+  return '<div class="category">'+parts.map(esc).join(' | ')+'</div>';
+}
+function imageSearchLink(d){
+  let term=(d['שם באנגלית']||d['שם'])+' geology specimen';
+  let url='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(term);
+  return '<a class="image-link" href="'+url+'" target="_blank" rel="noopener">🔎 פתיחת תמונות לדוגמה ברשת</a>';
+}
+
+function scopedValues(d,field,preferSubgroup=true){
+  let pool=DB.filter(x=>x['קבוצה']===d['קבוצה']);
+  if(preferSubgroup && d['תת קבוצה']){
+    let narrow=pool.filter(x=>x['תת קבוצה']===d['תת קבוצה'] && x[field] && x[field]!==d[field]);
+    if(narrow.length>=2) return narrow.map(x=>x[field]);
+  }
+  return pool.filter(x=>x[field] && x[field]!==d[field]).map(x=>x[field]);
+}
+function choicesForItem(d,field,n=3,preferSubgroup=true){
+  return [...new Set(shuffle(scopedValues(d,field,preferSubgroup)))].slice(0,n);
+}
+
+function buildPool(){
+  let q=[];
+  DB.forEach(d=>{
+    const name=d['שם'],{visual}=splitTraits(d);
+
+    // 1. שאלה פתוחה החדשה: תיאור מלא לפי שם עם ניקוד חלקי
+    const checklist = buildChecklist(d);
+    if(checklist.length >= 3){
+      const catsPresent = [...new Set(checklist.map(c => c.category))];
+      const eng = nonempty(d, 'שם באנגלית') ? ` (${esc(d['שם באנגלית'])})` : '';
+      let descPrompt = `קיבלתם את השם: <b>${esc(name)}${eng}</b>` +
+        `<div class="category">כתבו את מכלול המאפיינים שלו לפי הסיכום: ${esc(catsPresent.join(', '))}</div>` +
+        `<div class="hint">שאלה זו מזכה ב־<b>${checklist.length} נקודות</b> (נקודה על כל מאפיין או מינרל שתציינו נכון). כתבו בחופשיות — אין צורך בניסוח זהה למקור.</div>` +
+        imageSearchLink(d);
+      q.push({
+        type: 'describe',
+        kind: 'תיאור מלא לפי שם',
+        prompt: descPrompt,
+        itemName: name,
+        checklist: checklist,
+        maxPoints: checklist.length,
+        answer: checklist.map(c => c.label).join(' | ')
+      });
+    }
+
+    // 2. שאלות זיהוי לפי מראה (פתוחה + אמריקאית)
+    if(visual.length){
+      let prompt=`זהו את הפריט לפי המראה החיצוני:${categoryHint(d)}${listHtml(visual)}<div class="hint">מהו שם הסלע או המינרל?</div>${imageSearchLink(d)}`;
+      q.push({type:'open',kind:'זיהוי לפי מראה',prompt,answer:name,maxPoints:1});
+      let opts=[name,...choicesForItem(d,'שם',3,true)];
+      if(opts.length>1)q.push({type:'mc',kind:'זיהוי לפי מראה',prompt,answer:name,options:opts,maxPoints:1});
+    }
+
+    // 3. שאלת מבנה
+    if(nonempty(d,'מבנה')){
+      let opts=[d['מבנה'],...choicesForItem(d,'מבנה',3,true)];
+      if(opts.length>1)q.push({type:'mc',kind:'מבנה',prompt:`מהו המבנה או המרקם המופיע בטבלה עבור ${esc(name)}?`,answer:d['מבנה'],options:opts,maxPoints:1});
+    }
+
+    // 4. סיווג פלסי/מאפי
+    if(nonempty(d,'פלסי/מאפי')){
+      let cats=[...new Set(DB.filter(x=>x['קבוצה']===d['קבוצה']).map(x=>x['פלסי/מאפי']).filter(x=>x&&x!=='----'&&x!==d['פלסי/מאפי']))];
+      let opts=[d['פלסי/מאפי'],...shuffle(cats).slice(0,3)];
+      if(opts.length>1)q.push({type:'mc',kind:'סיווג פלסי/מאפי',prompt:`כיצד מסווג ${esc(name)} מבחינת פלסי/מאפי?`,answer:d['פלסי/מאפי'],options:opts,maxPoints:1});
+    }
+
+    // 5. הרכב מינרלי (רב-ברירה)
+    if(nonempty(d,'הרכב מינרלי')){
+      let mins=lines(d['הרכב מינרלי']);
+      if(mins.length){
+        let wrong=shuffle(DB.filter(x=>x['קבוצה']===d['קבוצה']).flatMap(x=>lines(x['הרכב מינרלי']))).filter(x=>!mins.includes(x));
+        let opts=shuffle([...mins,...[...new Set(wrong)].slice(0,Math.min(3,mins.length))]);
+        q.push({type:'multi',kind:'הרכב מינרלי',prompt:`אילו מינרלים מופיעים בהרכב של ${esc(name)} לפי הטבלה?`,answer:mins,options:opts,maxPoints:1});
+      }
+    }
+
+    // 6. אופן היווצרות
+    if(nonempty(d,'אופן היווצרות')){
+      q.push({type:'open',kind:'אופן היווצרות',prompt:`${categoryHint(d)}כיצד נוצר ${esc(name)} לפי הסיכום?`,answer:d['אופן היווצרות'],maxPoints:1});
+    }
+
+    // 7. קבוצה ותת קבוצה
+    if(nonempty(d,'תת קבוצה')&&d['תת קבוצה']!=='----'){
+      let cats=[...new Set(DB.filter(x=>x['קבוצה']===d['קבוצה']).map(x=>x['תת קבוצה']).filter(x=>x&&x!=='----'&&x!==d['תת קבוצה']))];
+      let opts=[d['תת קבוצה'],...shuffle(cats).slice(0,3)];
+      if(opts.length>1)q.push({type:'mc',kind:'קבוצה ותת־קבוצה',prompt:`לאיזו תת־קבוצה שייך ${esc(name)}?`,answer:d['תת קבוצה'],options:opts,maxPoints:1});
+    }
+  });
+  return q;
+}
+
+let questions=[],idx=0,earnedPoints=0,totalPossiblePoints=0,answers=[],locked=false;
+
+function render(){
+  locked=false;
+  document.getElementById('feedback').classList.add('hidden');
+  document.getElementById('next').classList.add('hidden');
+  document.getElementById('check').classList.remove('hidden');
+  let q=questions[idx];
+  document.getElementById('counter').textContent=`שאלה ${idx+1} מתוך ${questions.length}`;
+  const typeLabel = q.type==='describe' ? `פתוחה · תיאור מלא (${q.maxPoints} נק׳)` : q.type==='open' ? 'פתוחה' : q.type==='mc' ? 'אמריקאית' : 'רב־ברירה';
+  document.getElementById('type').textContent=q.kind+' · '+typeLabel;
+  document.getElementById('bar').style.width=(idx/questions.length*100)+'%';
+  document.getElementById('prompt').innerHTML=q.prompt;
+  let area=document.getElementById('answer');
+  if(q.type==='describe'){
+    area.innerHTML='<textarea id="typed" placeholder="לדוגמה: סלע מגמתי וולקני, מאפי, דק-גביש. מורכב מפירוקסן, פלגיוקלז ומגנטיט. צבע כהה, חללי אוויר, נוצר בקירור מהיר על פני הקרום..."></textarea>';
+  } else if(q.type==='open'){
+    area.innerHTML='<textarea id="typed" style="min-height:85px" placeholder="כתבו את התשובה כאן..."></textarea>';
+  } else {
+    area.innerHTML='<div class="opts">'+shuffle(q.options).map(o=>`<label class="opt"><input type="${q.type==='mc'?'radio':'checkbox'}" name="choice" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')+'</div>';
+  }
+}
+
+function norm(s){return clean(s).toLowerCase().replace(/\s+/g,'').replace(/[.,·״׳"]/g,'')}
+
+function check(){
+  if(locked)return;
+  let q=questions[idx];
+  let f=document.getElementById('feedback');
+  locked=true;
+
+  if(q.type==='describe'){
+    let val=document.getElementById('typed').value.trim();
+    let userNorm=normText(val);
+    let userTokens=userNorm.split(' ').filter(Boolean);
+    let hits=[], misses=[];
+    q.checklist.forEach(item=>{
+      if(val && matchTrait(userNorm, userTokens, item)) hits.push(item);
+      else misses.push(item);
+    });
+    let pts = hits.length;
+    let maxPts = q.maxPoints;
+    earnedPoints += pts;
+    totalPossiblePoints += maxPts;
+
+    let status = pts === maxPts ? 'good' : (pts > 0 ? 'partial' : 'bad');
+    f.className = 'feedback ' + status;
+    let headerMsg = pts === maxPts
+      ? `מעולה! זיהיתם את כל ${pts} מתוך ${maxPts} המאפיינים!`
+      : `קיבלתם <b>${pts} מתוך ${maxPts}</b> נקודות עבור ${esc(q.itemName)}:`;
+
+    let listHtmlOut = '<ul class="trait-list">';
+    hits.forEach(h => {
+      listHtmlOut += `<li class="trait-item trait-hit"><span>✓</span><span><b>זוהה:</b> ${esc(h.label)}</span></li>`;
+    });
+    misses.forEach(m => {
+      listHtmlOut += `<li class="trait-item trait-miss"><span>✗</span><span><b>חסר:</b> ${esc(m.label)}</span></li>`;
+    });
+    listHtmlOut += '</ul>';
+    f.innerHTML = headerMsg + listHtmlOut;
+
+    answers.push({
+      pts, maxPts, q,
+      summaryText: `${q.itemName}: ${pts}/${maxPts} נק׳ (זוהו: ${hits.map(h=>h.label).join(', ') || 'כלום'})`
+    });
+  } else {
+    let ok=false, correctText='';
+    if(q.type==='open'){
+      let val=document.getElementById('typed').value.trim();
+      if(q.kind==='אופן היווצרות'){
+        // בדיקה גמישה גם לאופן היווצרות
+        const itemObj = {raw: q.answer};
+        const uNorm = normText(val);
+        ok = !!val && (norm(val)===norm(q.answer) || matchTrait(uNorm, uNorm.split(' ').filter(Boolean), itemObj));
+      } else {
+        ok=!!val&&norm(val)===norm(q.answer);
+      }
+      correctText=q.answer;
+    } else {
+      let chosen=[...document.querySelectorAll('input[name=choice]:checked')].map(x=>x.value);
+      if(q.type==='mc'){ok=chosen.length===1&&chosen[0]===q.answer;correctText=q.answer}
+      else{ok=chosen.length===q.answer.length&&q.answer.every(x=>chosen.includes(x));correctText=q.answer.join(' · ')}
+    }
+    let pts = ok ? 1 : 0;
+    earnedPoints += pts;
+    totalPossiblePoints += 1;
+    answers.push({pts, maxPts:1, q, summaryText: `${q.kind} — תשובה: ${correctText}`});
+    f.className='feedback '+(ok?'good':'bad');
+    f.innerHTML=ok?'נכון! כל הכבוד.':`לא מדויק. התשובה לפי הטבלה: <b>${esc(correctText)}</b>`;
+  }
+
+  document.getElementById('check').classList.add('hidden');
+  let n=document.getElementById('next');
+  n.classList.remove('hidden');
+  n.textContent=idx===questions.length-1?'לתוצאות':'לשאלה הבאה ←';
+}
+
+function finish(){
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('bar').style.width='100%';
+  let pct=totalPossiblePoints ? Math.round(earnedPoints/totalPossiblePoints*100) : 0;
+  document.getElementById('score').textContent=`${earnedPoints}/${totalPossiblePoints} נק׳ · ${pct}%`;
+  document.getElementById('summary').textContent=pct>=90?'מצוין! שליטה מעולה בחומר.':pct>=70?'יפה מאוד! כדאי לחזור על כמה מאפיינים שחסרו.':pct>=50?'יש בסיס טוב — עוד תרגול יעזור לחזק אותו.':'כדאי לעבור שוב על הסיכום ולנסות סבב נוסף.';
+  document.getElementById('review').innerHTML='<h3>סקירת התשובות</h3>'+answers.map((a,i)=>{
+    let badge = a.pts === a.maxPts ? '✓ מלא' : (a.pts > 0 ? `◐ חלקי (${a.pts}/${a.maxPts})` : '✗ 0 נק׳');
+    return `<div class="reviewitem"><b>${i+1}. ${badge}</b><div class="small">${esc(a.summaryText)}</div></div>`;
+  }).join('');
+}
+
+document.getElementById('start').onclick=()=>{
+  let pool=buildPool(),mix=document.getElementById('mix').value;
+  if(mix!=='all') pool=pool.filter(x=>x.type===mix);
+  questions=shuffle(pool).slice(0,+document.getElementById('count').value);
+  idx=0; earnedPoints=0; totalPossiblePoints=0; answers=[];
+  document.getElementById('setup').classList.add('hidden');
+  document.getElementById('result').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  render();
+};
+document.getElementById('check').onclick=check;
+document.getElementById('next').onclick=()=>{if(idx<questions.length-1){idx++;render()}else finish()};
+document.getElementById('again').onclick=()=>{document.getElementById('result').classList.add('hidden');document.getElementById('setup').classList.remove('hidden')};
+</script></body></html>
